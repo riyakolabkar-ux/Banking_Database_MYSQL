@@ -453,8 +453,53 @@ SELECT application_id,
        risk_score,
        RANK() OVER (ORDER BY risk_score DESC) AS risk_rank
 FROM loan_application;
+use bankingdb;
+SELECT application_id,
+       customer_name,
+       loan_amount,
+       risk_score,
+       SUM(loan_amount) OVER (
+           ORDER BY risk_score DESC
+       ) AS running_total
+FROM loan_applications;
 
+SELECT application_id,
+       customer_name,
+       risk_score,
+       LAG(risk_score) OVER 
+       (ORDER BY risk_score DESC) 
+       AS previous_risk_score
+FROM loan_applications;
 
+Use Bankingdb;
+SELECT
+    TransactionID,
+    CustomerID,
+    TransactionType,
+    Amount
+FROM Transactions
+WHERE Amount > (
+    SELECT AVG(Amount)
+    FROM Transactions
+);
+
+SELECT
+    t.TransactionID,
+    t.CustomerID,
+    (
+        SELECT CONCAT(c.FirstName, ' ', c.LastName)
+        FROM Customers c
+        WHERE c.CustomerID = t.CustomerID
+    ) AS CustomerName,
+    (
+        SELECT c.BranchName
+        FROM Customers c
+        WHERE c.CustomerID = t.CustomerID
+    ) AS BranchName,
+    t.TransactionType,
+    t.Amount
+FROM Transactions t
+ORDER BY BranchName, t.CustomerID;
 
 
 

@@ -164,7 +164,82 @@ when 121 Then 'Mumbai'
 Else BranchName
 End
 Where CustomerID IN (121);
+Use Joint_Demo;
+CREATE VIEW High_Balance_Accounts AS
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance > 30000;
 
+SELECT *
+FROM High_Balance_Accounts;
+
+SELECT AccountId,cUSTOMERID,tRANSACTIONId
+from High_Balance_Accounts;
+
+CREATE OR REPLACE VIEW High_Balance_Accounts AS
+SELECT
+    a.AccountID, a.AccountType, a.Balance, a.CustomerID,
+    t.TransactionID,
+    t.TransactionDate,
+    t.TransactionType,
+    t.Amount
+FROM Accounts a
+INNER JOIN Transactions t
+ON a.AccountID = t.AccountID
+WHERE a.Balance > 30000;
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID,
+    TransactionID,
+    TransactionDate,
+    TransactionType,
+    Amount
+FROM High_Balance_Accounts
+ORDER BY Balance DESC;
+
+CREATE TABLE Accounts (
+    AccountID INT PRIMARY KEY,
+    CustomerID INT,
+    AccountType VARCHAR(20),
+    Balance DECIMAL(10,2),
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID) );
+
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(201, 101, 'Savings', 25000.00),
+
+(202, 102, 'Current', 40000.00),
+
+(203, 103, 'Salary', 30000.00),
+
+(204, 104, 'Savings', 15000.00),
+
+(205, 105, 'Current', 55000.00),
+
+(206, 106, 'Salary', 22000.00),
+
+(207, 107, 'Savings', 80000.00),
+
+(208, 108, 'Current', 12000.00);
+
+Select * from Accounts;
+
+Select *from Accounts;
+Insert Into Accounts
+value(209,103,'Savings','40000');
+
+Select * from High_Balance_Accounts;
+
+delete from Accounts
+where AccountId=209;
 
 
 
